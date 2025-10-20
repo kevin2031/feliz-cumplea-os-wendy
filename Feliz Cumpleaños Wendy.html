@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Feliz Cumpleaños Wendy</title>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700&display=swap"
+			rel="stylesheet" />
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+				font-family: "Nunito", sans-serif;
+			}
+			body {
+				background: linear-gradient(135deg, #ff8000 0%, #ff4500 100%);
+				min-height: 100vh;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				overflow-x: hidden;
+				background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvf0O6B7_awT5qbz3eB53ezPujNfQuqK_ynw&s");
+				background-size: cover;
+				background-position: center;
+				position: relative;
+			}
+			body::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(135deg, rgba(255, 128, 0, 0.7), rgba(255, 69, 0, 0.7));
+				z-index: 0;
+			}
+			.container {
+				position: relative;
+				z-index: 1;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				width: 100%;
+				max-width: 900px;
+				padding: 2vw;
+			}
+			.envelope {
+				width: clamp(180px, 30vw, 300px);
+				aspect-ratio: 3/2;
+				background-image: url("https://pm1.aminoapps.com/6977/1feb118eea3643f1f432220c664d029b9f46de98r1-567-491v2_hq.jpg");
+				background-size: contain;
+				background-repeat: no-repeat;
+				background-position: center;
+				cursor: pointer;
+				position: relative;
+				z-index: 10;
+				transform: translateX(-120%);
+			}
+			.envelope:hover {
+				transform: scale(1.05);
+			}
+			.card {
+				display: none;
+				width: 90%;
+				max-width: 500px;
+				background-color: #fff;
+				border-radius: 15px;
+				padding: clamp(15px, 3vw, 30px);
+				text-align: center;
+				box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+				transform: scale(0);
+				opacity: 0;
+				z-index: 5;
+				overflow: hidden;
+			}
+			.card-header {
+				margin-bottom: 1em;
+			}
+			.card-title {
+				font-family: "Bangers", cursive;
+				color: #ff4500;
+				font-size: clamp(1.5rem, 4vw, 2.5rem);
+			}
+			.card-subtitle {
+				font-weight: 700;
+				color: #1e3a8a;
+				font-size: clamp(1rem, 2vw, 1.2rem);
+			}
+			.card-image {
+				width: clamp(100px, 30vw, 200px);
+				aspect-ratio: 1/1;
+				margin: 1em auto;
+				background-image: url("https://i.pinimg.com/736x/b6/d7/36/b6d736cef1c89af923a90a7fd0c2b096.jpg");
+				background-size: cover;
+				background-position: center;
+				border-radius: 50%;
+				border: 5px solid #ff4500;
+			}
+			.card-content {
+				max-height: 40vh;
+				overflow-y: auto;
+				font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+				line-height: 1.5;
+				text-align: justify;
+				padding-right: 0.5em;
+			}
+			.card-footer {
+				margin-top: 1em;
+			}
+			.reset-btn {
+				background-color: #1e3a8a;
+				color: white;
+				border: none;
+				padding: 0.6em 1.2em;
+				border-radius: 30px;
+				font-size: clamp(0.9rem, 2vw, 1rem);
+				cursor: pointer;
+				font-weight: 700;
+			}
+			.reset-btn:hover {
+				background-color: #ff4500;
+			}
+			.ninja-stars {
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+				z-index: 2;
+			}
+			.ninja-star {
+				position: absolute;
+				width: clamp(38px, 3vw, 25px);
+				aspect-ratio: 1/1;
+				background-image: url("https://facts.net/wp-content/uploads/2023/05/Naruto.jpeg");
+				background-size: contain;
+				background-repeat: no-repeat;
+				opacity: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<div class="envelope" id="envelope"></div>
+			<div class="card" id="card">
+				<div class="card-header">
+					<h1 class="card-title">¡Feliz Cumpleaños!</h1>
+					<h2 class="card-subtitle">¡Que tengas un día ninja!</h2>
+				</div>
+				<div class="card-image"></div>
+				<div class="card-content">
+					En este día tan especial quiero desearte un feliz cumpleaños lleno de alegría, amor y momentos
+					inolvidables. Eres una persona increíble, trabajadora y con un corazón enorme, y me siento
+					afortunado(a) de poder celebrar contigo un año más de vida. Quiero aprovechar para desearte mucha
+					suerte en tu negocio, que cada paso que des esté lleno de oportunidades y que todo el esfuerzo que
+					pones se vea recompensado con grandes logros. Confío plenamente en ti y sé que vas a cumplir todos
+					tus sueños, porque tienes la determinación, la pasión y la fuerza necesarias para alcanzarlos. Nunca
+					dejes de creer en ti misma, porque quienes te conocemos sabemos que eres capaz de todo lo que te
+					propongas. ¡Brindemos por tu presente y tu futuro!
+				</div>
+				<div class="card-footer">
+					<button class="reset-btn" id="reset-btn">Volver a empezar</button>
+				</div>
+			</div>
+		</div>
+		<div class="ninja-stars" id="ninja-stars"></div>
+		<script>
+			document.addEventListener("DOMContentLoaded", function () {
+				const envelope = document.getElementById("envelope");
+				const card = document.getElementById("card");
+				const resetBtn = document.getElementById("reset-btn");
+				const ninjaStarsContainer = document.getElementById("ninja-stars");
+
+				function createNinjaStars() {
+					for (let i = 0; i < 20; i++) {
+						const star = document.createElement("div");
+						star.classList.add("ninja-star");
+						star.style.left = `${Math.random() * 100}%`;
+						star.style.top = `${Math.random() * 100}%`;
+						ninjaStarsContainer.appendChild(star);
+					}
+				}
+				createNinjaStars();
+
+				anime({
+					targets: envelope,
+					translateX: ["-120%", "0%"],
+					duration: 1500,
+					easing: "easeOutBack"
+				});
+
+				envelope.addEventListener("click", function () {
+					anime({
+						targets: envelope,
+						scale: 1.2,
+						rotate: "1turn",
+						opacity: 0,
+						duration: 600,
+						easing: "easeInOutQuad",
+						complete: function () {
+							envelope.style.display = "none";
+						}
+					});
+
+					anime({
+						targets: ".ninja-star",
+						opacity: 1,
+						translateX: function () {
+							return anime.random(-window.innerWidth / 2, window.innerWidth / 2);
+						},
+						translateY: function () {
+							return anime.random(-window.innerHeight / 2, window.innerHeight / 2);
+						},
+						rotate: function () {
+							return anime.random(360, 720);
+						},
+						scale: [0, 1],
+						delay: anime.stagger(50),
+						duration: 800,
+						easing: "easeOutQuad"
+					});
+
+					setTimeout(function () {
+						card.style.display = "block";
+						anime({
+							targets: card,
+							scale: [0, 1],
+							opacity: [0, 1],
+							duration: 800,
+							easing: "easeOutElastic(1, .6)"
+						});
+					}, 200);
+				});
+
+				resetBtn.addEventListener("click", function () {
+					anime({
+						targets: card,
+						scale: 0,
+						opacity: 0,
+						duration: 400,
+						easing: "easeInQuad",
+						complete: function () {
+							card.style.display = "none";
+							envelope.style.display = "block";
+							envelope.style.opacity = "1";
+							envelope.style.transform = "scale(1) rotate(0deg)";
+							const stars = document.querySelectorAll(".ninja-star");
+							stars.forEach((star) => {
+								star.style.opacity = "0";
+								star.style.transform = "none";
+							});
+							anime({
+								targets: envelope,
+								translateX: ["-120%", "0%"],
+								duration: 1500,
+								easing: "easeOutBack"
+							});
+						}
+					});
+				});
+			});
+		</script>
+	</body>
+</html>
